@@ -46,3 +46,6 @@ summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; margin-left: 0.4em; font-size: 0.75em; color: #999; }
 details[open] > summary::after { content: "−"; }
 .count { font-size: 0.75em; color: #999; }
+details.era { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #ddd; }
+details.era > summary { text-align: center; font-variant: small-caps; letter-spacing: 0.06em; color: #555; }
+@media (prefers-color-scheme: dark) { details.era { border-color: #333; } details.era > summary { color: #999; } }

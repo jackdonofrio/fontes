@@ -408,6 +408,7 @@ WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(O
 AUTHORS = {"erasmus": "Erasmus", "athanasius": "Athanasius", "lucian": "Lucian", "cajetan": "Cajetan",
            "maldonatus": "Maldonatus", "valla": "Valla",
            "cusanus": "Nicholas of Cusa"}
+ANCIENT = ["athanasius", "lucian"]              # on the index, in a closed section at the foot
 INFERRED = {"bbb6r", "bbb6v", "bbb7r", "bbb7v", "bbb8r", "bbb8v"}
 
 PAGE = """<!DOCTYPE html>
@@ -557,7 +558,7 @@ def main():
                 f'</section>\n{parallel(*texts, merge=w.get("merge", False))}\n</main>')
         (ROOT / w["author"] / f'{w["name"]}-{other["author"]}.html').write_text(
             PAGE.format(lang="la", up="../", body=body, title=title))
-    items = []
+    items, ancient = [], []
     for a, name in AUTHORS.items():
         lis, groups = [], {}
         for w in WORKS:
@@ -577,7 +578,9 @@ def main():
                              f'<ol>\n' + "\n".join(groups[x]) + "\n</ol></details></li>"
                              for k, x in lis)
         if lis:
-            items.append(f"<h2>{name}</h2>\n<ul>\n{html_lis}\n</ul>")
+            (ancient if a in ANCIENT else items).append(f"<h2>{name}</h2>\n<ul>\n{html_lis}\n</ul>")
+    if ancient:
+        items.append('<details class="era"><summary>Ancient</summary>\n' + "\n".join(ancient) + "\n</details>")
     body = "<main>\n<h1>fontes</h1>\n" + "\n".join(items) + "\n</main>"
     (ROOT / "index.html").write_text(PAGE.format(lang="en", up="", body=body, title="fontes")
                                      .replace('<nav><a href="index.html">fontes</a></nav>\n', ""))
