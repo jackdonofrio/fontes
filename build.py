@@ -399,6 +399,21 @@ WORKS.append(dict(author="cusanus", name="deo-abscondito", title="De Deo abscond
                        "speakers in bold and their names made uniform (GENT., CHRIST.; the print also has CHRISTIAN. and "
                        "CHRISTIANVS.). Numbers are the pages."))
 
+GIULIANI_1878 = ("https://archive.org/details/operelatine00giulgoog",
+                 "Internet Archive, Google-digitised copy")
+WORKS.append(dict(author="dante", name="vulgari-eloquentia", title="De vulgari eloquentia",
+                  source="<i>Le opere latine di Dante Allighieri</i>, ed. Giambattista Giuliani, vol. I "
+                         "(Florence: Successori Le Monnier, 1878), pp. 19–78.",
+                  scan=[GIULIANI_1878,
+                        ("https://la.wikisource.org/wiki/De_Vulgari_Eloquentia",
+                         "Transcription: Latin Wikisource, proofread on the same scan")],
+                  form="The Wikisource transcription, compared word by word with a fresh OCR of the scan; every "
+                       "difference that was not plainly the OCR’s own was read on the page. Wikisource’s slips corrected to the print: quaerebamus, "
+                       "illustrem, omnia, procul, est, tanto, Aeneidorum, incongrua, syllabarum, plures, soffrire, effectus, "
+                       "hominum, quasdam, Tullium, Cascoli. The print’s own instruendm (p. 66) is kept. Spelling, punctuation "
+                       "and Giuliani’s italic as printed; æ and œ as ae and oe. Giuliani’s line numbers are left out. "
+                       "Numbers are the pages."))
+
 ORDER = (["enchiridion", "volz", "paraclesis", "methodus", "apologia", "theologia", "principio", "arbitrio", "ciceronianus", "capita",
           "ep182", "ep337"]
          + ["annot-" + n for n in "galatas hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae".split()]
@@ -407,7 +422,7 @@ ORDER = (["enchiridion", "volz", "paraclesis", "methodus", "apologia", "theologi
 WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))
 AUTHORS = {"erasmus": "Erasmus", "athanasius": "Athanasius", "lucian": "Lucian", "cajetan": "Cajetan",
            "maldonatus": "Maldonatus", "valla": "Valla",
-           "cusanus": "Nicholas of Cusa"}
+           "cusanus": "Nicholas of Cusa", "dante": "Dante"}
 ANCIENT = ["athanasius", "lucian"]              # on the index, in a closed section at the foot
 INFERRED = {"bbb6r", "bbb6v", "bbb7r", "bbb7v", "bbb8r", "bbb8v"}
 
