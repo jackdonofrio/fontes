@@ -75,6 +75,7 @@ ANNOT_FORM = ("Le Clerc’s italic kept; the lemmas are set in bold, which Le Cl
               "copy (Internet Archive, bub_gb_m-H70E1ssHAC). Numbers are chapter and verse, by the Vulgate; each note keeps "
               "Le Clerc’s number.")
 CORRECTED = {
+    "ephesios": "Le Clerc’s misprint corrected: 5:4 Nunquam lateris → laeteris, as Froben 1535.",
     "galatas": "Le Clerc’s misprints corrected: 1 nulllum → nullum (p. 470); the note number 19 → 10 (Nihil contulerunt); "
                "6:1 farcite → sarcite, as Froben 1535.",
     "hebraeos": "The initials of the Argumentum (Nulla) and of 1:1 note 1 (Multifariam), whited out in the scan, are "
@@ -84,6 +85,7 @@ CORRECTED = {
 }
 for name, title, cols in [
         ("galatas", "Annotationes in Epistolam ad Galatas", "799–828"),
+        ("ephesios", "Annotationes in Epistolam ad Ephesios", "829–860"),
         ("hebraeos", "Annotationes in Epistolam ad Hebraeos", "981–1024"),
         ("iacobi", "Annotationes in Epistolam Jacobi", "1025–1038"),
         ("petri1", "Annotationes in Epistolam Petri I", "1039–1057"),
@@ -416,7 +418,7 @@ WORKS.append(dict(author="dante", name="vulgari-eloquentia", title="De vulgari e
 
 ORDER = (["enchiridion", "volz", "paraclesis", "methodus", "apologia", "theologia", "principio", "arbitrio", "ciceronianus", "capita",
           "ep182", "ep337"]
-         + ["annot-" + n for n in "galatas hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae".split()]
+         + ["annot-" + n for n in "galatas ephesios hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae".split()]
          + ["gallus", "dialogi-buslidianus"] + [f"dialogi-{d[0]}" for d in DIALOGI] + ["hercules", "eunuchus", "musca"] + [f"colloquia{i}" for i in range(1, 65)]
          + ["incarnatione-latine", "incarnatione"])
 WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))
