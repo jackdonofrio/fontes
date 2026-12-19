@@ -79,6 +79,7 @@ CORRECTED = {
     "galatas": "Le Clerc’s misprints corrected: 1 nulllum → nullum (p. 470); the note number 19 → 10 (Nihil contulerunt); "
                "6:1 farcite → sarcite, as Froben 1535.",
     "timotheum1": "Le Clerc’s misprint corrected: 3:2 Glericos → Clericos, as Froben 1527.",
+    "timotheum2": "Le Clerc’s misprints corrected: 1:7 potentia → potentiae, as Froben 1527; 3:2 logunt → legunt, as Froben 1535 and 1527; 4:21 a full stop supplied after Constantiensi, as Froben 1527.",
     "hebraeos": "The initials of the Argumentum (Nulla) and of 1:1 note 1 (Multifariam), whited out in the scan, are "
                 "supplied from the sense. Le Clerc’s own footnote on 13:5 is left out.",
     "iacobi": "Le Clerc’s misprints corrected: 1:17 danatio → donatio (Froben 1535); 3:11 dura → durae (1535 dure); "
@@ -88,6 +89,7 @@ for name, title, cols in [
         ("galatas", "Annotationes in Epistolam ad Galatas", "799–828"),
         ("ephesios", "Annotationes in Epistolam ad Ephesios", "829–860"),
         ("timotheum1", "Annotationes in Epistolam ad Timotheum I", "923–948"),
+        ("timotheum2", "Annotationes in Epistolam ad Timotheum II", "949–962"),
         ("hebraeos", "Annotationes in Epistolam ad Hebraeos", "981–1024"),
         ("iacobi", "Annotationes in Epistolam Jacobi", "1025–1038"),
         ("petri1", "Annotationes in Epistolam Petri I", "1039–1057"),
@@ -420,7 +422,7 @@ WORKS.append(dict(author="dante", name="vulgari-eloquentia", title="De vulgari e
 
 ORDER = (["enchiridion", "volz", "paraclesis", "methodus", "apologia", "theologia", "principio", "arbitrio", "ciceronianus", "capita",
           "ep182", "ep337"]
-         + ["annot-" + n for n in "galatas ephesios timotheum1 hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae".split()]
+         + ["annot-" + n for n in "galatas ephesios timotheum1 timotheum2 hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae".split()]
          + ["gallus", "dialogi-buslidianus"] + [f"dialogi-{d[0]}" for d in DIALOGI] + ["hercules", "eunuchus", "musca"] + [f"colloquia{i}" for i in range(1, 65)]
          + ["incarnatione-latine", "incarnatione"])
 WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))
