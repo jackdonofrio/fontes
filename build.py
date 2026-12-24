@@ -630,6 +630,42 @@ WORKS.append(dict(author="petrarch", name="secretum", title="Secretum, sive De c
                        "(thuricremis) 800, soler (solor) 804, verum (rerum) 805, propera (propero) and comitemur "
                        "(comitetur) 824; p. 793, before Ego quoque Terentianis, the print leaves out the speaker. Numbers are the pages."))
 
+WORKS.append(dict(author="petrarch", name="ignorantia", title="De sui ipsius et multorum ignorantia",
+                  source="<i>Francisci Petrarchae V. C. De suiipsius et multorum ignorantia liber</i> (per Isaiam le Preux, 1609), "
+                         "pp. 3–5 and 7–108.",
+                  scan=("https://archive.org/details/bub_gb_fEJAXznEjjUC", "Internet Archive"),
+                  form="Read page by page on the scan, then checked against an OCR and against Capelli’s edition from the autograph "
+                       "(Paris, 1906), differences looked up on the page; the wording of 1609 is kept where they differ. Pages 36 and 84 are "
+                       "missing from the scan and are supplied from Petrarch’s <i>Opera</i> (Basel: Henricpetri, 1581; Getty Research "
+                       "Institute, on the Internet Archive, gri_33125008502904), with u and v as 1609 uses them. Spelling, punctuation and "
+                       "capitals as printed, u and v as printed; long s normalised, æ, ę and œ as ae and oe, & as et; accents dropped, "
+                       "abbreviations expanded. Misprints corrected: crecere (crescere) 4, ita (ira) 8, acie (aciem) 9, sis (scis) 22, dedicerim (dedidicerim) 30, irredirura (irreditura) 30, illeteratus (illiteratus) 33, obtabant (optabant) 38, Hierononymum (Hieronymum) 39, fallis (falsis) 39, ingenium (ignium) 50, nosce (nosse) 16, nosce (nosse) 17, nosce (nosse) 27, cadi (cadit) 69, ducem (dulcem) 71, inter (iter) 74, Quoique (Quotque) 77, integritatr (integritati) 79, amicitiorem (amiciorem) 82, innumemeros (innumeros) 85, latus (lectus) 85, contre (contra) 89, Christieni (Christiani) 90, delinet (desinet) 97, rege (grege) 98, augustijs (angustijs) 99. Numbers are the pages; "
+                       "the print numbers 63 and 64 twice, the second pair given here as 63b and 64b."))
+WORKS.append(dict(author="valla", name="arbitrio", title="De libero arbitrio",
+                  source="<i>Laurentius Valla De libero arbitrio</i> (Basel: Andreas Cratander, 1526), pp. 3–32.",
+                  scan=("https://www.digitale-sammlungen.de/en/view/bsb11274022",
+                        "Bayerische Staatsbibliothek, urn:nbn:de:bvb:12-bsb11274022-9"),
+                  form="Read page by page on the scan, then checked against an OCR and the French Wikisource text, differences looked up "
+                       "on the page; the wording of 1526 is kept where they differ. Spelling, punctuation and capitals as printed, u and v as "
+                       "printed; long s normalised, æ and ę as ae, & as et; accents dropped, abbreviations expanded. The printer’s "
+                       "summaries in the margin are left out. The speakers are Antonius (AN.) and Laurentius (LAV.). Misprints corrected: "
+                       "re (te) 9, uihil (nihil) 16, uatura (natura) 19, poposti (poposcisti) 19. Numbers are the pages."))
+WORKS.append(dict(author="erasmus", name="taedium", title="De taedio, pavore, tristitia Jesu",
+                  source="Desiderii Erasmi Roterodami <i>Opera omnia</i>, ed. Jean Le Clerc, vol. V "
+                         "(Leiden: Pieter van der Aa, 1704), cols. 1263–1294.",
+                  scan=LE_CLERC_V,
+                  form="Erasmus’s dispute with John Colet on Christ’s dread of death, with Colet’s answer. Every column read on the scan, then "
+                       "checked word by word against an OCR. Spelling and capitals as printed; et for &, ae and oe for æ and œ, long s and "
+                       "accents normalised; Greek as printed, ligatures resolved. Misprints corrected: nodis (nobis) 1265, elegantur (eleganter) 1269. Numbers are Le Clerc’s columns."))
+WORKS.append(dict(author="petrarch", name="otium", title="De otio religioso",
+                  source="<i>Francisci Petrarchae … Opera quae extant omnia</i> (Basel: Henricpetri, 1581), pp. 293–323.",
+                  scan=("https://archive.org/details/gri_33125008502904", "Internet Archive, Getty Research Institute copy"),
+                  form="The Basel text, which is much shorter than that of the manuscripts and modern editions, and often corrupt; it is given as it "
+                       "stands. Read page by page on the scan, then checked against an OCR and the Latin Wikisource text (a modern edition), "
+                       "differences looked up on the page. Spelling, punctuation and capitals as printed, u and v as printed; long s normalised, "
+                       "æ, ę and œ as ae and oe, & as et; accents dropped, abbreviations expanded. Asterisks (p. 302) are the print’s. Only "
+                       "slips of the type are corrected: ij (si) 296, nubae (nube) 300, numeris (muneris) 300, ei (eo) 302, CRHISTI (CHRISTI) 306, potisimum (potissimum) 306, diuina (diuini) 307, Platonern (Platonem) 310, Actianum (Accianum) 312, hum litati (humilitati) 313, uelocisime (uelocissime) 316, Phaedrone (Phaedone) 316, praecepsn, ulla (praeceps, nulla) 317, nubae (nube) 318, sattigas (sagittas) 319, beneplacium (beneplacitum) 319, Deios (Delos) 319, apellauit (appellauit) 320, Imolas (Immolas) 320, aqud (apud) 321. Numbers are the pages."))
+
 ORDER = (["annot-" + n for n in "romanos corinthios1 galatas ephesios philippenses colossenses thessalonicenses1 thessalonicenses2 timotheum1 timotheum2 titum hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae apocalypsin".split()]
          + ["dialogi-buslidianus"] + [f"dialogi-{d[0]}" for d in DIALOGI] + [f"colloquia{i}" for i in range(1, 65)])
 WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))   # the order inside a group
