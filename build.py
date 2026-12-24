@@ -558,6 +558,16 @@ WORKS.append(dict(author="dante", name="vulgari-eloquentia", title="De vulgari e
                        "and Giuliani’s italic as printed; æ and œ as ae and oe. Giuliani’s line numbers are left out. "
                        "Numbers are the pages."))
 
+VALENTINELLI_1868 = ("https://archive.org/details/bibliothecamanu00valegoog",
+                     "Internet Archive, Google-digitised copy")
+WORKS.append(dict(author="bessarion", name="ad-maurum", title="Epistola ad Christophorum Maurum ducem et senatum Venetiarum",
+                  source="Giuseppe Valentinelli, <i>Bibliotheca manuscripta ad S. Marci Venetiarum</i>, vol. I "
+                         "(Venice, 1868), pp. 16–19.",
+                  scan=VALENTINELLI_1868,
+                  form="Read on the scan, then checked against an OCR. Spelling, punctuation and capitals as printed; the quotation "
+                       "marks at each line are left out. One misprint corrected: honorificentisssime (honorificentissime), p. 18. "
+                       "The square brackets are Valentinelli’s. Numbers are the pages."))
+
 ORDER = (["enchiridion", "volz", "paraclesis", "methodus", "apologia", "theologia", "principio", "arbitrio", "hyperaspistes1", "ciceronianus", "capita",
           "ep152", "ep182", "ep337", "ep1390", "ep2091", "ep2432"]
          + ["annot-" + n for n in "romanos corinthios1 galatas ephesios philippenses colossenses thessalonicenses1 thessalonicenses2 timotheum1 timotheum2 titum hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae apocalypsin".split()]
@@ -566,7 +576,7 @@ ORDER = (["enchiridion", "volz", "paraclesis", "methodus", "apologia", "theologi
 WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))
 AUTHORS = {"erasmus": "Erasmus", "athanasius": "Athanasius", "lucian": "Lucian", "cajetan": "Cajetan",
            "maldonatus": "Maldonatus", "valla": "Valla",
-           "cusanus": "Nicholas of Cusa", "dante": "Dante"}
+           "cusanus": "Nicholas of Cusa", "dante": "Dante", "bessarion": "Bessarion"}
 ANCIENT = ["athanasius", "lucian"]              # on the index, in a closed section at the foot
 INFERRED = {"bbb6r", "bbb6v", "bbb7r", "bbb7v", "bbb8r", "bbb8v"}
 
