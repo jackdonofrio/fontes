@@ -7,6 +7,7 @@ a paragraph '§ ...' is a marginal note of the source; '‖x‖' marks where loc
 """
 import html
 import re
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -568,15 +569,13 @@ WORKS.append(dict(author="bessarion", name="ad-maurum", title="Epistola ad Chris
                        "marks at each line are left out. One misprint corrected: honorificentisssime (honorificentissime), p. 18. "
                        "The square brackets are Valentinelli’s. Numbers are the pages."))
 
-ORDER = (["enchiridion", "volz", "paraclesis", "methodus", "apologia", "theologia", "principio", "arbitrio", "hyperaspistes1", "ciceronianus", "capita",
-          "ep152", "ep182", "ep337", "ep1390", "ep2091", "ep2432"]
-         + ["annot-" + n for n in "romanos corinthios1 galatas ephesios philippenses colossenses thessalonicenses1 thessalonicenses2 timotheum1 timotheum2 titum hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae apocalypsin".split()]
-         + ["gallus", "dialogi-buslidianus"] + [f"dialogi-{d[0]}" for d in DIALOGI] + ["hercules", "eunuchus", "musca"] + [f"colloquia{i}" for i in range(1, 65)]
-         + ["incarnatione-latine", "incarnatione"])
-WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))
-AUTHORS = {"erasmus": "Erasmus", "athanasius": "Athanasius", "lucian": "Lucian", "cajetan": "Cajetan",
-           "maldonatus": "Maldonatus", "valla": "Valla",
-           "cusanus": "Nicholas of Cusa", "dante": "Dante", "bessarion": "Bessarion"}
+ORDER = (["annot-" + n for n in "romanos corinthios1 galatas ephesios philippenses colossenses thessalonicenses1 thessalonicenses2 timotheum1 timotheum2 titum hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae apocalypsin".split()]
+         + ["dialogi-buslidianus"] + [f"dialogi-{d[0]}" for d in DIALOGI] + [f"colloquia{i}" for i in range(1, 65)])
+WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))   # the order inside a group
+AUTHORS = {"lucian": ("Lucian", 125), "athanasius": ("Athanasius", 296), "dante": ("Dante", 1265),    # year of birth, some
+           "cusanus": ("Nicholas of Cusa", 1401), "bessarion": ("Bessarion", 1403), "valla": ("Valla", 1407),   # approximate
+           "erasmus": ("Erasmus", 1466), "cajetan": ("Cajetan", 1469), "maldonatus": ("Maldonatus", 1533)}
+AUTHORS = {a: name for a, (name, born) in sorted(AUTHORS.items(), key=lambda x: x[1][1])}   # the index's order
 ANCIENT = ["athanasius", "lucian"]              # on the index, in a closed section at the foot
 INFERRED = {"bbb6r", "bbb6v", "bbb7r", "bbb7v", "bbb8r", "bbb8v"}
 
@@ -696,6 +695,12 @@ def source_block(w):
             f'<p><b>Form.</b> {html.escape(w["form"])}</p>\n</section>')
 
 
+def alphabetical(title):
+    """Sort key: letters and spaces only, no accents or case."""
+    t = unicodedata.normalize("NFD", title).casefold()
+    return " ".join("".join(c for c in t if c.isalnum() or c.isspace()).split())
+
+
 def main():
     for w in WORKS:
         text = (ROOT / "texts" / w["author"] / f'{w["name"]}.txt').read_text()
@@ -736,16 +741,17 @@ def main():
             if "group" in w:
                 if w["group"] not in groups:
                     groups[w["group"]] = []
-                    lis.append(("group", w["group"]))
+                    lis.append(("group", w["group"], w["group"]))
                 side = ""
                 groups[w["group"]].append(f'<li><a href="{a}/{w["name"]}.html"><i>{w["title"]}</i></a>{side}</li>')
                 continue
             lis.append(("li", f'<li><a href="{a}/{w["name"]}.html"><i>{w["title"]}</i></a>'
-                              f'<span class="src"> — {w["source"]}</span></li>'))
+                              f'<span class="src"> — {w["source"]}</span></li>', w["title"]))
+        lis.sort(key=lambda x: alphabetical(x[2]))
         html_lis = "\n".join(x if k == "li" else
                              f'<li><details><summary><i>{x}</i> <span class="count">{len(groups[x])}</span></summary>\n'
                              f'<ol>\n' + "\n".join(groups[x]) + "\n</ol></details></li>"
-                             for k, x in lis)
+                             for k, x, _ in lis)
         if lis:
             (ancient if a in ANCIENT else items).append(f"<h2>{name}</h2>\n<ul>\n{html_lis}\n</ul>")
     if ancient:
