@@ -585,6 +585,13 @@ WORKS += [
               "(p. 272) are his. Misprints corrected: incostantem (inconstantem), p. 262; ornatus que (ornatusque), p. 278; "
               "Æeneas, Æeternum (Aeneas, Aeternum), pp. 291–292. The short headings are added. The letters to Pollio, "
               "Horace and Homer (XXIV.9, 10, 12) are not included."),
+    dict(author="petrarch", name="vallisclausa", title="Epistolae Vallisclausanae (Familiares XI.4, 12; XII.8, 17; XIII.8; XV.3; XVI.1; XVII.5)",
+         source=FRACASSETTI.format("II", "1862", "pp. 113, 136–139, 187–189, 205–207, 248–252, 313–317, 362–364, 440–444"),
+         scan=("https://archive.org/details/bub_gb_v0w3DBpzmtgC", "Internet Archive (Google Books)"),
+         form=FRACASSETTI_FORM + "Fracassetti’s footnotes on Forensem (p. 189) and on the gap in the letter about the dog (p. 206) are set "
+              "as notes; the dots there are his. Misprints corrected: euim (enim), p. 205; perfidiam que (perfidiamque), p. 363; "
+              "instrumeuta (instrumenta), p. 444. The title and the short headings are added. A selection: other letters written at "
+              "Vaucluse are not included."),
 ]
 
 LEERS_1649 = ("https://archive.org/details/bub_gb_tbdNfZtahoMC",
