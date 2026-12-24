@@ -587,6 +587,21 @@ WORKS += [
               "Horace and Homer (XXIV.9, 10, 12) are not included."),
 ]
 
+LEERS_1649 = ("https://archive.org/details/bub_gb_tbdNfZtahoMC",
+              "Internet Archive, Google-digitised copy (National Library of Naples)")
+WORKS.append(dict(author="petrarch", name="secretum", title="Secretum, sive De contemptu mundi",
+                  source="<i>Francisci Petrarchae V. C. De remediis utriusque fortunae libri duo. Ejusdem De contemptu mundi "
+                         "colloquiorum liber, quem Secretum suum inscripsit</i> (Rotterdam: Arnold Leers, 1649), pp. 712–824.",
+                  scan=LEERS_1649,
+                  form="Read page by page on the scan, then checked against two OCRs and the Latin Wikisource text (another "
+                       "edition), differences looked up on the page; the wording of 1649 is kept where they differ. Spelling, punctuation and "
+                       "capitals as printed; long s normalised, æ and œ as ae and oe, & as et; accents dropped, abbreviations expanded. The "
+                       "speakers are uniformly Aug. and Fr. Misprints corrected: flagrantio (flagrantia) 729, rebat (rebar) 732, "
+                       "praetermolestias (praeter molestias) 735, haec (hanc) 740, circumsallentia (circumvallantia) 741, scirer (sciret) 744, precor Diis "
+                       "(praecordiis) 750, quater (quatere) 764, aures (aureis) 776, captu (captum) 785, thuricromis "
+                       "(thuricremis) 800, soler (solor) 804, verum (rerum) 805, propera (propero) and comitemur "
+                       "(comitetur) 824; p. 793, before Ego quoque Terentianis, the print leaves out the speaker. Numbers are the pages."))
+
 ORDER = (["annot-" + n for n in "romanos corinthios1 galatas ephesios philippenses colossenses thessalonicenses1 thessalonicenses2 timotheum1 timotheum2 titum hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae apocalypsin".split()]
          + ["dialogi-buslidianus"] + [f"dialogi-{d[0]}" for d in DIALOGI] + [f"colloquia{i}" for i in range(1, 65)])
 WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))   # the order inside a group
