@@ -569,10 +569,28 @@ WORKS.append(dict(author="bessarion", name="ad-maurum", title="Epistola ad Chris
                        "marks at each line are left out. One misprint corrected: honorificentisssime (honorificentissime), p. 18. "
                        "The square brackets are Valentinelli’s. Numbers are the pages."))
 
+FRACASSETTI = ("Francisci Petrarcae <i>Epistolae de rebus familiaribus et variae</i>, ed. Giuseppe Fracassetti, vol. {} "
+               "(Florence: Le Monnier, {}), {}.")
+FRACASSETTI_FORM = ("Read on the scan, then checked word by word against OCRs. Spelling, punctuation, capitals and italic as "
+                    "printed; æ and œ as ae and oe. The summary under each heading is Fracassetti’s. Numbers are the pages. ")
+WORKS += [
+    dict(author="petrarch", name="ventosus", title="De ascensu Montis Ventosi (Familiares IV.1)",
+         source=FRACASSETTI.format("I", "1859", "pp. 193–202"),
+         scan=("https://archive.org/details/epistolaederebu00fracgoog", "Internet Archive, Google-digitised copy"),
+         form=FRACASSETTI_FORM + "One misprint corrected: ad mai (ad ima), p. 200. The title is not in the print."),
+    dict(author="petrarch", name="veteres", title="Epistolae ad veteres illustres (Familiares XXIV.3–8, 11)",
+         source=FRACASSETTI.format("III", "1863", "pp. 262–282, 290–292"),
+         scan=("https://archive.org/details/bub_gb_X7IsSlSBx94C", "Internet Archive (Google Books)"),
+         form=FRACASSETTI_FORM + "Fracassetti’s two footnotes on Quintilian are set as notes; the dots in the letter to Seneca "
+              "(p. 272) are his. Misprints corrected: incostantem (inconstantem), p. 262; ornatus que (ornatusque), p. 278; "
+              "Æeneas, Æeternum (Aeneas, Aeternum), pp. 291–292. The short headings are added. The letters to Pollio, "
+              "Horace and Homer (XXIV.9, 10, 12) are not included."),
+]
+
 ORDER = (["annot-" + n for n in "romanos corinthios1 galatas ephesios philippenses colossenses thessalonicenses1 thessalonicenses2 timotheum1 timotheum2 titum hebraeos iacobi petri1 petri2 ioannis1 ioannis2 ioannis3 iudae apocalypsin".split()]
          + ["dialogi-buslidianus"] + [f"dialogi-{d[0]}" for d in DIALOGI] + [f"colloquia{i}" for i in range(1, 65)])
 WORKS.sort(key=lambda w: ORDER.index(w["name"]) if w["name"] in ORDER else len(ORDER))   # the order inside a group
-AUTHORS = {"lucian": ("Lucian", 125), "athanasius": ("Athanasius", 296), "dante": ("Dante", 1265),    # year of birth, some
+AUTHORS = {"lucian": ("Lucian", 125), "athanasius": ("Athanasius", 296), "dante": ("Dante", 1265), "petrarch": ("Petrarch", 1304),    # year of birth, some
            "cusanus": ("Nicholas of Cusa", 1401), "bessarion": ("Bessarion", 1403), "valla": ("Valla", 1407),   # approximate
            "erasmus": ("Erasmus", 1466), "cajetan": ("Cajetan", 1469), "maldonatus": ("Maldonatus", 1533)}
 AUTHORS = {a: name for a, (name, born) in sorted(AUTHORS.items(), key=lambda x: x[1][1])}   # the index's order
